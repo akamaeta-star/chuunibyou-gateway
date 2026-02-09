@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>深淵の翻訳機 - DARKNESS GATE</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #d4af37; /* 黄金の魔力 */
+            font-family: 'serif';
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+        .container {
+            border: 2px solid #550000;
+            padding: 20px;
+            background: rgba(20, 0, 0, 0.8);
+            box-shadow: 0 0 20px #ff0000;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+        }
+        h1 { text-shadow: 2px 2px 5px #ff0000; text-align: center; }
+        textarea {
+            width: 100%;
+            height: 100px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #555;
+            margin: 10px 0;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #550000;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        button:hover { background: #880000; }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            border-top: 1px dashed #555;
+            line-height: 1.6;
+            min-height: 50px;
+            color: #ff4444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>深淵の翻訳機<br><small>〜DARKNESS TRANSLATOR〜</small></h1>
+    <textarea id="input" placeholder="卑俗な日常語を入力せよ..."></textarea>
+    <button onclick="translateWords()">真理を解き放つ</button>
+    <div id="output">…刻（とき）を待て、まだ何も紡がれていない。</div>
+</div>
+
+<script>
+function translateWords() {
+    let text = document.getElementById('input').value;
+    if(!text) return;
+
+    const dict = {
+        "私": "我（オレ）", "僕": "深淵を覗く者", "あなた": "貴様",
+        "学校": "教育という名の監獄", "宿題": "課せられた試練",
+        "右腕": "封印されし右腕", "目": "邪眼（イビルアイ）",
+        "力": "魔力（オーラ）", "世界": "この腐った理",
+        "死ぬ": "還る", "秘密": "禁忌の聖典", "コーヒー": "漆黒の聖水",
+        "腹が減った": "魂の渇求が限界だ", "おはよう": "再び絶望の夜明けが来たか…"
+    };
+
+    const suffixes = [
+        "…ククク、これが『運命』か。",
+        "…すべては『計画』通り（シュタインズ・ゲート）。",
+        "（右腕の刻印を抑えながら）",
+        "…聞こえるか？ 風が哭いている。",
+        "…フフ、この波動、貴様には感じ取れまい。"
+    ];
+
+    let translated = text;
+    for (const [key, value] of Object.entries(dict)) {
+        const reg = new RegExp(key, 'g');
+        translated = translated.replace(reg, value);
+    }
+
+    const randomSuffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+    document.getElementById('output').innerText = translated + " " + randomSuffix;
+}
+</script>
+
+</body>
+</html>
